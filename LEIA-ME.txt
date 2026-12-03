@@ -1,0 +1,28 @@
+MOMOGUIAS | MEU ATELIÊ — pacote PWA
+
+Conteúdo:
+- index.html: calculadora mobile
+- manifest.webmanifest: configuração instalável
+- sw.js: cache offline
+- icon-192.png e icon-512.png: ícones do app
+
+Hospedagem grátis sugerida: GitHub Pages (repositório público).
+1. Entre/crie uma conta em https://github.com
+2. Crie um repositório público chamado momoguias-meu-atelie
+3. Envie TODOS os arquivos desta pasta para a raiz do repositório.
+4. Em Settings > Pages, em Build and deployment, selecione Deploy from a branch.
+5. Escolha Branch: main e Folder: /(root), salve.
+6. Aguarde o endereço publicado, no formato https://SEU-USUARIO.github.io/momoguias-meu-atelie/
+
+No iPhone:
+1. Abra o endereço publicado no Safari (não dentro do ChatGPT).
+2. Toque em Compartilhar.
+3. Escolha Adicionar à Tela de Início.
+4. Ative "Abrir como app" se aparecer e toque em Adicionar.
+
+Privacidade e limites:
+- Não há mensalidade nem backend nesta versão.
+- Os orçamentos ficam no armazenamento local do navegador/aparelho.
+- Se limpar os dados do Safari ou trocar de aparelho, o histórico local pode não acompanhar.
+- Use Exportar CSV no histórico para manter cópia.
+- GitHub Pages exige conta e repositório público no plano gratuito; os arquivos do app serão públicos.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F4F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Momoguias">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Momoguias | Meu Ateliê</title>
+<style>
+:root{--moss:#6B8E6E;--dark:#2F4F3A;--cream:#F3EFE7;--brown:#8B7A6A;--gold:#C8B37E;--ink:#26352a;--muted:#667268;--line:#e2e7e0;--soft:#edf3ec}
+*{box-sizing:border-box}body{margin:0;background:#f7f7f3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--dark);color:white;padding:calc(20px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+.brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d9e3d8;font-weight:800}
+h1{font-size:24px;margin:7px 0 4px}header p{margin:0;color:#e7eee6;font-size:13px}
+main{max-width:650px;margin:0 auto;padding:15px 13px calc(28px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:8px;margin:0 0 13px}.tab{flex:1;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 8px;font-weight:750;color:var(--dark);font-size:14px}.tab.active{background:var(--dark);color:white;border-color:var(--dark)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #20332208}
+h2{font-size:16px;margin:0 0 13px;color:var(--dark)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:750;color:#536257;margin:0 0 5px}
+input{width:100%;border:1px solid #d8dfd7;border-radius:10px;padding:13px 11px;font-size:16px;color:var(--ink);background:#f8faf7;outline:none;min-width:0}
+input:focus{border-color:var(--moss);box-shadow:0 0 0 3px #6b8e6e22}
+.note{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0 0}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:var(--cream);border-radius:12px;padding:12px;min-width:0}.metric.primary{background:var(--dark);color:white}
+.metric span{display:block;font-size:11px;opacity:.82}.metric strong{display:block;font-size:19px;margin-top:4px;overflow-wrap:anywhere}.metric.primary strong{font-size:22px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:11px;padding:12px 13px;font-size:14px;font-weight:750;cursor:pointer}
+.primarybtn{background:var(--dark);color:white;flex:1}.secondary{background:var(--soft);color:var(--dark)}.danger{background:#f8e9e6;color:#8a3c2f}
+.hidden{display:none!important}.history-item{border-top:1px solid var(--line);padding:12px 0}.history-item:first-child{border-top:0}.history-item strong{display:block;color:var(--dark)}.history-item small{color:var(--muted)}.history-item .amount{float:right;font-weight:800}
+.status{border-radius:11px;padding:10px 12px;font-size:12px;background:#edf3ec;color:var(--dark);margin-bottom:12px}
+footer{text-align:center;color:var(--brown);font-size:11px;padding:8px 0 20px}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Momoguias</div><h1>Meu Ateliê</h1><p>Calculadora de custos e orçamentos</p></header>
+<main>
+<div class="status">🌿 Seu espaço de trabalho pessoal. Os orçamentos ficam salvos neste aparelho.</div>
+<div class="tabs"><button class="tab active" id="tabCalc" onclick="showTab('calc')">Novo orçamento</button><button class="tab" id="tabHist" onclick="showTab('hist')">Histórico</button></div>
+<section id="calcView">
+<div class="card"><h2>1. Dados da peça</h2>
+<div class="field"><label for="product">Nome da peça</label><input id="product" placeholder="Ex.: Guia de proteção"></div>
+<div class="grid">
+<div class="field"><label for="circ">Circunferência (cm)</label><input id="circ" type="number" min="0" step="any" value="60"></div>
+<div class="field"><label for="threads">Quantidade de fios</label><input id="threads" type="number" min="0" step="1" value="3"></div>
+<div class="field"><label for="wireCost">Valor médio por fio (R$)</label><input id="wireCost" type="number" min="0" step="0.01" value="15"></div>
+<div class="field"><label for="other">Outros materiais (R$)</label><input id="other" type="number" min="0" step="0.01" value="10"></div>
+<div class="field"><label for="hours">Horas de trabalho</label><input id="hours" type="number" min="0" step="0.05" value="2"></div>
+<div class="field"><label for="hourRate">Valor da sua hora (R$)</label><input id="hourRate" type="number" min="0" step="0.01" value="20"></div>
+</div>
+<p class="note">Regra da planilha: circunferência × 2 × quantidade de fios; depois divide por 40 cm e arredonda para cima.</p>
+</div>
+<div class="card"><h2>2. Composição do custo</h2><div class="results">
+<div class="metric"><span>Fios necessários</span><strong id="qtyWires">9</strong></div>
+<div class="metric"><span>Custo dos fios</span><strong id="wireTotal">R$ 135,00</strong></div>
+<div class="metric"><span>Custo dos materiais</span><strong id="materials">R$ 145,00</strong></div>
+<div class="metric"><span>Mão de obra</span><strong id="labor">R$ 40,00</strong></div>
+<div class="metric primary"><span>CUSTO TOTAL</span><strong id="totalCost">R$ 185,00</strong></div>
+</div></div>
+<div class="card"><h2>3. Preço e negociação</h2><div class="grid">
+<div class="field"><label for="price">Preço de venda (R$)</label><input id="price" type="number" min="0" step="0.01" value="300"></div>
+<div class="field"><label for="discount">Desconto (%)</label><input id="discount" type="number" min="0" max="100" step="0.5" value="0"></div>
+<div class="field full"><label for="target">Margem desejada sobre o preço de venda (%)</label><input id="target" type="number" min="0" max="99.9" step="1" value="50"></div>
+</div></div>
+<div class="card"><h2>4. Resultado do orçamento</h2><div class="results">
+<div class="metric primary"><span>PREÇO FINAL PARA CLIENTE</span><strong id="finalPrice">R$ 300,00</strong></div>
+<div class="metric primary"><span>LUCRO APÓS DESCONTO</span><strong id="profit">R$ 115,00</strong></div>
+<div class="metric"><span>Margem sobre venda</span><strong id="marginSale">38,3%</strong></div>
+<div class="metric"><span>Lucro sobre custo</span><strong id="marginCost">62,2%</strong></div>
+<div class="metric"><span>Preço sugerido</span><strong id="suggested">R$ 370,00</strong></div>
+<div class="metric"><span>Desconto máximo sem prejuízo</span><strong id="maxDiscount">R$ 115,00</strong></div>
+</div><div id="warning" class="note"></div>
+<div class="actions"><button class="primarybtn" onclick="saveQuote()">Salvar orçamento</button><button class="secondary" onclick="shareQuote()">Compartilhar</button><button class="secondary" onclick="resetForm()">Limpar</button></div>
+<p class="note">Preço sugerido considera a margem desejada sobre o preço de venda. Desconto máximo é o limite até o lucro chegar a zero.</p>
+</div>
+</section>
+<section id="histView" class="hidden"><div class="card"><h2>Orçamentos salvos</h2><div id="historyList"><p class="note">Nenhum orçamento salvo ainda.</p></div><div class="actions"><button class="secondary" onclick="exportHistory()">Exportar CSV</button><button class="danger" onclick="clearHistory()">Apagar histórico</button></div><p class="note">O histórico fica neste navegador/aparelho. Exporte uma cópia para guardar seus registros.</p></div></section>
+<footer>Cada fio, uma conexão com o sagrado. · Momoguias</footer>
+</main>
+<script>
+const ids=['product','circ','threads','wireCost','other','hours','hourRate','price','discount','target'];
+const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calc(){
+ const circ=val('circ'),threads=val('threads'),qty=Math.ceil(circ*2*threads/40),wire=qty*val('wireCost');
+ const other=val('other'),materials=wire+other,hours=val('hours'),hourRate=val('hourRate'),labor=hours*hourRate,cost=materials+labor;
+ const price=val('price'),discount=Math.min(100,val('discount')),final=price*(1-discount/100),profit=final-cost;
+ const marginSale=final>0?profit/final*100:0,marginCost=cost>0?profit/cost*100:0;
+ const target=Math.min(99.9,val('target')),suggested=cost/(1-target/100),maxDiscount=Math.max(0,price-cost);
+ const put=(id,v)=>document.getElementById(id).textContent=v;
+ put('qtyWires',qty);put('wireTotal',brl(wire));put('materials',brl(materials));put('labor',brl(labor));put('totalCost',brl(cost));
+ put('finalPrice',brl(final));put('profit',brl(profit));put('marginSale',marginSale.toFixed(1).replace('.',',')+'%');
+ put('marginCost',marginCost.toFixed(1).replace('.',',')+'%');put('suggested',brl(suggested));put('maxDiscount',brl(maxDiscount));
+ document.getElementById('warning').textContent=profit<0?'Atenção: este orçamento está gerando prejuízo.':'Orçamento com lucro positivo.';
+ return {product:document.getElementById('product').value||'Peça sem nome',circ,threads,qty,wire,other,materials,hours,hourRate,labor,cost,price,discount,final,profit,marginSale,marginCost,suggested,date:new Date().toLocaleString('pt-BR')};
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+function showTab(t){document.getElementById('calcView').classList.toggle('hidden',t!=='calc');document.getElementById('histView').classList.toggle('hidden',t!=='hist');document.getElementById('tabCalc').classList.toggle('active',t==='calc');document.getElementById('tabHist').classList.toggle('active',t==='hist');if(t==='hist')renderHistory();}
+function getHistory(){try{return JSON.parse(localStorage.getItem('momoguias_quotes')||'[]')}catch(e){return []}}
+function saveQuote(){const q=calc(),h=getHistory();h.unshift(q);localStorage.setItem('momoguias_quotes',JSON.stringify(h));alert('Orçamento salvo neste aparelho!');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderHistory(){const h=getHistory(),el=document.getElementById('historyList');if(!h.length){el.innerHTML='<p class="note">Nenhum orçamento salvo ainda.</p>';return;}el.innerHTML=h.map((q,i)=>`<div class="history-item"><span class="amount">${brl(q.final)}</span><strong>${esc(q.product)}</strong><small>${q.date} · Custo ${brl(q.cost)} · Lucro ${brl(q.profit)}</small><div class="actions"><button class="secondary" onclick="loadQuote(${i})">Abrir</button></div></div>`).join('');}
+function loadQuote(i){const q=getHistory()[i];if(!q)return;document.getElementById('product').value=q.product;document.getElementById('circ').value=q.circ;document.getElementById('threads').value=q.threads;document.getElementById('wireCost').value=q.qty?q.wire/q.qty:0;document.getElementById('other').value=q.other;document.getElementById('hours').value=q.hours;document.getElementById('hourRate').value=q.hourRate;document.getElementById('price').value=q.price;document.getElementById('discount').value=q.discount;showTab('calc');calc();}
+function shareQuote(){const q=calc(),txt=`ORÇAMENTO MOMOGUIAS\nPeça: ${q.product}\nCusto total: ${brl(q.cost)}\nPreço final: ${brl(q.final)}\nLucro: ${brl(q.profit)}\nMargem sobre venda: ${q.marginSale.toFixed(1)}%`;if(navigator.share)navigator.share({title:'Orçamento Momoguias',text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>alert('Resumo copiado!'));else alert(txt);}
+function resetForm(){if(!confirm('Limpar os campos do orçamento?'))return;document.getElementById('product').value='';document.getElementById('circ').value=70;document.getElementById('threads').value=1;document.getElementById('wireCost').value=0;document.getElementById('other').value=0;document.getElementById('hours').value=0;document.getElementById('hourRate').value=20;document.getElementById('price').value=0;document.getElementById('discount').value=0;document.getElementById('target').value=50;calc();}
+function exportHistory(){const h=getHistory();if(!h.length){alert('Não há orçamentos para exportar.');return;}const cols=['date','product','circ','threads','qty','wire','other','materials','hours','hourRate','labor','cost','price','discount','final','profit','marginSale'];const csv=[cols.join(';'),...h.map(q=>cols.map(k=>String(q[k]??'').replaceAll(';',',')).join(';'))].join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='historico_momoguias.csv';a.click();URL.revokeObjectURL(url);}
+function clearHistory(){if(!confirm('Apagar todo o histórico deste aparelho?'))return;localStorage.removeItem('momoguias_quotes');renderHistory();}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+calc();
+</script>
+</body></html>
